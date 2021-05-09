@@ -11,6 +11,10 @@
 * Create a new UnitTest directory, Test\<library name\>.cpp for the entry point, \<name\>UnitTests.cpp files and CMakeLists.txt
 * Add the new subdirectory to the CMakeLists.txt file of its parent
 * Add the new test to `TEST_TARGETS` in src/CMakeLists.txt
+* If the test adds a new command line argument, it must be added to `s_RegisteredArguments` in UnitTestUtilityFunctions.cpp.
+## Unit Test Command Line Parameters
+* Any unit test that uses random parameters accepts the argument `-- --seed=\<value\>` to set the random number generator seed for investigating unit test failures
+* Argument interpretations is local: an argument might signify different things to different callers
  
 
 
