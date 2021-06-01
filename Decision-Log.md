@@ -1,10 +1,17 @@
 # Decision Log
-## Beforetimes
-### Zero-Age Main Sequence Computation: Domain and Error Tolerance
+## Zero-Age Main Sequence Computation: Domain and Error Tolerance
+### May 2021
 * The minimum mass is set to 0.2, as at 0.1, error tolerance stated in the paper is violated
 * The unit test data is generated via the original implementation of the SSE from [AMUSE](https://github.com/amusecode/amuse) over the mass and the metallicity ranges [0.1, 100] and [1e-4, 0.03], respectively.
 * With [MIST models](http://waps.cfa.harvard.edu/MIST/index.html), the radius and the luminosity errors are well outside the envelope reported in the paper. However, unit test data generated from the original implementation is more suitable for testing correctness.
 
-### Error Handling
+## Error Handling
+### May 2021
 * Error handling to be performed with exceptions, rather than optional return values. Negligible/no overhead on the happy path and eliminates return value checking at every caller context.
 * Boost.Exception and Boost.Leaf was considered, but ultimately decided against. An error message explaining why the exception occurred is sufficient for the existing use cases. The decision can be revisited if it becomes necessary to transport more information to higher-level context for exception handling.
+
+## Unit Tests
+### 1 June 2021
+* Tests snowball: each test tier runs all the tests belonging to the lower levels. Rationale:
+    * If the test filter does not return any hits, the tests fail. So, a "trivial" tier is needed. Since compile tests are very cheap, might as well be this trivial tier.
+    * Tests that use some reference data and do not have stochastic element could be Compile or CI. However, since CI is run only when there is a new changeset, unless there are frequent commits, it can miss any problems caused by changes in dependencies. At present, Nightly is run more often than CI.
