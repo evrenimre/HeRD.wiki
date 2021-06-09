@@ -1,4 +1,5 @@
 # Decision Log
+
 ## Zero-Age Main Sequence Computation: Domain and Error Tolerance
 ### May 2021
 * The minimum mass is set to 0.2, as at 0.1, error tolerance stated in the paper is violated
@@ -15,3 +16,13 @@
 * Tests snowball: each test tier runs all the tests belonging to the lower levels. Rationale:
     * If the test filter does not return any hits, the tests fail. So, a "trivial" tier is needed. Since compile tests are very cheap, might as well be this trivial tier.
     * Tests that use some reference data and do not have stochastic element could be Compile or CI. However, since CI is run only when there is a new changeset, unless there are frequent commits, it can miss any problems caused by changes in dependencies. At present, Nightly is run more often than CI.
+
+## Quantities
+### 9 June 2021
+* Decided against using Boost.Operators. Although it greatly simplifies adding new operators, inheritance adds an extra pointer. Since the type wraps a lone double, this means twice the memory.
+* Common use cases for Quantities so far do not require operators:
+    * Square of mass is not mass, but mass^2. Quantities is not a unit system, so cannot capture that.
+    * Operations mixing different quantity types cannot be correctly handled by member operators of a type. Again, Quantities is not a unit system.
+    * No unit-preserving operations (addition, subtraction, scaling) between quantities of the same type so far. Likely to be rare
+    * Double conversion operator seems to successfully simplify expressions in many cases
+* Since no subtraction or division operator is implemented, equality operator can only perform exact comparisons, i.e. no equality with tolerance. This makes it mostly useless in unit tests.
