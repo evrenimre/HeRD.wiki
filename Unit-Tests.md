@@ -18,7 +18,7 @@
 ## Unit Test Levels
 * `UNIT_TEST_LEVELS` variable in CMakeLists.txt indicates which tests are going to be run
     * `0_Compile` is the default value and runs a subset of unit tests
-    * `1_CI` runs more expensive tests, for example, with more complex fixtures or datasets
+    * `1_Continuous` runs more expensive tests, for example, with more complex fixtures or datasets
     * `2_Nightly` involves tests too expensive to run at every commit, and parameter space exploration
     * `ALL` runs all tests
     * Tests snowball: each level runs all tests belonging to the levels below
