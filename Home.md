@@ -5,3 +5,5 @@ Welcome to the HeRD wiki!
 [Code Organisation](Code-Organisation)
 
 [Decision Log](Decision-Log)
+
+[Knowledge Base](Knowledge-base)
