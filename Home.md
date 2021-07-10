@@ -1,9 +1,13 @@
 Welcome to the HeRD wiki!
 
-[Unit Tests](Unit-Tests)
+[Build System Setup](Build-System-Setup)
 
 [Code Organisation](Code-Organisation)
 
 [Decision Log](Decision-Log)
 
 [Knowledge Base](Knowledge-base)
+
+[Unit Tests](Unit-Tests)
+
+
