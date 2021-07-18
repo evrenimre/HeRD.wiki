@@ -5,6 +5,12 @@
 * Error handling to be performed with exceptions, rather than optional return values. Negligible/no overhead on the happy path and eliminates return value checking at every caller context.
 * Boost.Exception and Boost.Leaf was considered, but ultimately decided against. An error message explaining why the exception occurred is sufficient for the existing use cases. The decision can be revisited if it becomes necessary to transport more information to higher-level context for exception handling.
 
+## Precompiled Headers
+### 18 July 2021
+* Not using precompiled headers
+* Clang and gcc create incompatible files, pch and gch, respectively. clang-tidy internally uses a clang compiler, so is unable to process the gch files. 
+* The only workaround appears to be separately compiling pch files for clang-tidy in g++ builds. Might be an option later.
+
 ## Quantities
 ### 9 June 2021
 * Decided against using Boost.Operators. Although it greatly simplifies adding new operators, inheritance adds an extra pointer. Since the type wraps a lone double, this means twice the memory.
