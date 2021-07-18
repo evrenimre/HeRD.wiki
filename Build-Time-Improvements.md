@@ -1,0 +1,14 @@
+# Improving Build Times
+
+## Inspection Tools
+* Doxygen for header dependency graphs
+* clang++ with -ftime-trace for detailed analysis of build times for each compilation units. Can be browsed by Chrome about::tracing
+
+## Attempts: Toolchain
+All reported improvements are in full build times, unless indicated otherwise.
+* Use ninja instead of make: 30% improvement
+* Use ccache: Situational, but potentially very large
+
+## Attempts: Code
+All reported improvements are in full build times, unless indicated otherwise.
+* Extern templates: Insignificant, but will be more visible later
