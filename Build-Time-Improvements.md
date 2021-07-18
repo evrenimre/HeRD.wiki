@@ -8,7 +8,12 @@
 All reported improvements are in full build times, unless indicated otherwise.
 * Use ninja instead of make: 30% improvement
 * Use ccache: Situational, but potentially very large
+* Use gold linker: Maybe 5%
 
 ## Attempts: Code
 All reported improvements are in full build times, unless indicated otherwise.
 * Extern templates: Insignificant, but will be more visible later
+* Dynamic linking for Boost.Unit: No difference, but smaller test executables
+* Remove `stdexcept`: Maybe 5%
+* Forward declaration: Limited to own types, so insignificant.
+* Move Exceptions library code to cpp: 5%
