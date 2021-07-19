@@ -17,3 +17,4 @@ All reported improvements are in full build times, unless indicated otherwise.
 * Remove `stdexcept`: Maybe 5%
 * Forward declaration: Limited to own types, so insignificant.
 * Move Exceptions library code to cpp: 5%
+* Exception wrappers to remove exception headers from other headers: Insignificant
