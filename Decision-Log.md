@@ -19,7 +19,10 @@
     * Operations mixing different quantity types cannot be correctly handled by member operators of a type. Again, Quantities is not a unit system.
     * No unit-preserving operations (addition, subtraction, scaling) between quantities of the same type so far. Likely to be rare
     * Double conversion operator seems to successfully simplify expressions in many cases
-* Since no subtraction or division operator is implemented, equality operator can only perform exact comparisons, i.e. no equality with tolerance. This makes it mostly useless in unit tests.
+* Equality operator can only perform exact comparisons, i.e. no equality with tolerance. This makes it mostly useless in unit tests.
+
+### 30 July 2021
+* Added basic arithmetic operators as a few use cases cropped up.
 
 ## Track files
 ### 26 June 2021
