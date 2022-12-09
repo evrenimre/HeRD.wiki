@@ -32,7 +32,7 @@
 ### 1 June 2021
 * Tests snowball: each test tier runs all the tests belonging to the lower levels. Rationale:
     * If the test filter does not return any hits, the tests fail. So, a "trivial" tier is needed. Since compile tests are very cheap, might as well be this trivial tier.
-    * Tests that use some reference data and do not have stochastic element could be Compile or CI. However, since CI is run only when there is a new changeset, unless there are frequent commits, it can miss any problems caused by changes in dependencies. At present, Nightly is run more often than CI.
+    * Tests that use some reference data and do not have a stochastic element could be Compile or CI. However, since CI is run only when there is a new changeset, unless there are frequent commits, it can miss any problems caused by changes in dependencies. At present, Nightly is run more often than CI.
 
 ## Zero-Age Main Sequence Computation: Domain and Error Tolerance
 ### May 2021
