@@ -2,7 +2,7 @@
 
 ## Inspection Tools
 * Doxygen for header dependency graphs
-* clang++ with -ftime-trace for detailed analysis of build times for each compilation units. Can be browsed by Chrome about::tracing
+* clang++ with -ftime-trace for detailed analysis of build times for each compilation unit. Can be browsed by Chrome about::tracing
 
 ## Attempts: Toolchain
 All reported improvements are in full build times, unless indicated otherwise.
