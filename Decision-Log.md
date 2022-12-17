@@ -39,3 +39,10 @@
 * The minimum mass is set to 0.2, as at 0.1, error tolerance stated in the paper is violated
 * The unit test data is generated via the original implementation of the SSE from [AMUSE](https://github.com/amusecode/amuse) over the mass and the metallicity ranges [0.1, 100] and [1e-4, 0.03], respectively.
 * With [MIST models](http://waps.cfa.harvard.edu/MIST/index.html), the radius and the luminosity errors are well outside the envelope reported in the paper. However, unit test data generated from the original implementation is more suitable for testing fidelity to original implementation.
+
+## Ubuntu Packages in GitHub Actions
+### December 2021
+* Problem: how to prevent reinstallation of the Ubuntu packages necessary for compiling the code every time a workflow runs?
+* Caching the installed packages does not work, as it does not execute the pre- and post-installation scripts.
+* Containers do not work, as Ubuntu containers are too large for caching. One can use a light-weight distro, such as Alpine. But it is not my local development environment, so not guaranteed to have all the packages.
+* Conclusion: keep reinstalling.
