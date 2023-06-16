@@ -33,9 +33,6 @@
 * Tests snowball: each test tier runs all the tests belonging to the lower levels. Rationale:
     * If the test filter does not return any hits, the tests fail. So, a "trivial" tier is needed. Since compile tests are very cheap, might as well be this trivial tier.
     * Tests that use some reference data and do not have a stochastic element could be Compile or CI. However, since CI is run only when there is a new changeset, unless there are frequent commits, it can miss any problems caused by changes in dependencies. At present, Nightly is run more often than CI.
-### 6 July 2023
-* When comparing two track points, if the ages do not match beyond a tolerance, issue a warning and do not compare the rest of the track point properties.
-* Rationale: Due to numerical errors, it is sometimes not possible to compute the evolution state at the same time point as the reference data. This can happen for clipped timesteps due to large radius change between two successive track points, or when divergence in mass loss computations cause a divergence in main sequence lifetimes, and the timestep sizes. When this happens, the rest of the properties will be computed at a different time point until the next evolutionary stage, and naturally will not match the reference data.
 
 ## Zero-Age Main Sequence Computation: Domain and Error Tolerance
 ### May 2021
