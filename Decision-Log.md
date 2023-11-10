@@ -34,6 +34,12 @@
     * If the test filter does not return any hits, the tests fail. So, a "trivial" tier is needed. Since compile tests are very cheap, might as well be this trivial tier.
     * Tests that use some reference data and do not have a stochastic element could be Compile or CI. However, since CI is run only when there is a new changeset, unless there are frequent commits, it can miss any problems caused by changes in dependencies. At present, Nightly is run more often than CI.
 
+### 10 Nov 2023
+* Keep the unit tests for SSE modules to valid/invalid input behaviour, if the actual operation is covered by the single stellar evolution tests. 
+    * CI tests are pretty comprehensive, rendering per-module tests redundant.
+    * It is not always easy to set up valid input data for the tests, especially if quantities not present in the SSE tracks are required.
+    * The downside is loss of granularity. However, as long as the work focuses on one section of the code at a time, CI can narrow down the search space to a manageable size.
+
 ## Zero-Age Main Sequence Computation: Domain and Error Tolerance
 ### May 2021
 * The minimum mass is set to 0.2, as at 0.1, error tolerance stated in the paper is violated
