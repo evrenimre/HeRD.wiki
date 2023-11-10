@@ -35,8 +35,8 @@
     * Tests that use some reference data and do not have a stochastic element could be Compile or CI. However, since CI is run only when there is a new changeset, unless there are frequent commits, it can miss any problems caused by changes in dependencies. At present, Nightly is run more often than CI.
 
 ### 10 Nov 2023
-* Keep the unit tests for SSE modules to valid/invalid input behaviour, if the actual operation is covered by the single stellar evolution tests. 
-    * CI tests are pretty comprehensive, rendering per-module tests redundant.
+* Keep the unit tests for SSE modules to valid/invalid input behaviour, if the actual operation is covered by the single star evolution tests. 
+    * CI tests are pretty comprehensive, testing the computed evolution trajectories against a large number of reference trajectories. This renders the per-module tests redundant.
     * It is not always easy to set up valid input data for the tests, especially if quantities not present in the SSE tracks are required.
     * The downside is loss of granularity. However, as long as the work focuses on one section of the code at a time, CI can narrow down the search space to a manageable size.
 
